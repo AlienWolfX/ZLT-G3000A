@@ -13,7 +13,26 @@ The device have 4 user levels:
 - Super Admin (`superadmin`)
 - Senior Admin (`gztzadmin`)
 
-Before the creation of this repository, only the `tech` ![buddhabar](https://git.io/buddhabar) user was considered by some to be the superadmin, but that's not quite right. In the tech user account, there are even more advanced pages found in superadmin and senior admin — and even a way to enable Telnet. Refer below.
+## Super Password Generation (`SYS_SUPER_LOGIN_PWD`)
+
+During device provisioning the firmware reads `SYS_WEB_SUPER_PWD_RULE` from the configuration store and either uses/defaults `SYS_SUPER_LOGIN_PWD` (rule `1`)
+
+### Rule 1: `superadmin_pwd_rule_one` -> `pwd_rule_one` 
+
+### Rule 2: `superadmin_pwd_rule_two` -> `senior_pwd_rule_five`
+
+### Rule 3: `superadmin_pwd_rule_three` -> `pwd_rule_two`
+
+### Rule 4: `superadmin_pwd_rule_four` -> `pwd_rule_three`
+
+Hard coded passwords:
+
+```bash
+username: superadmin
+password: 83583000
+```
+
+Before the creation of this repository, only the `tech` user was considered by some to be the superadmin, but that's not quite right. In the tech user account, there are even more advanced pages found in superadmin and senior admin — and even a way to enable Telnet. Refer below.
 
 ## Enabling Telnet and opening a root shell
 
@@ -34,7 +53,7 @@ This procedure requires authorized access to the ONT. It uses two separate crede
 	telnet 192.168.254.254 9876
 	```
 
-6. At the console login prompt, enter the console username and password `gztzadmin` and `{REDACTED}`.
+6. At the console login prompt, enter the console username and password `gztzadmin` and `YmML@Hnx52ynHyYb`.
 
 If authentication succeeds, the console provides a Linux root shell.
 
